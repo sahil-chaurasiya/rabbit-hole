@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Fraunces", Georgia, serif;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: #08090b;
+}
+
+body {
+  color: #e7e9ee;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* Subtle topology-like background grid */
+.bg-atmosphere {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(217, 164, 102, 0.045), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(111, 143, 176, 0.05), transparent 45%),
+    linear-gradient(to bottom, #08090b, #0c0e11);
+  background-attachment: fixed;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+::selection {
+  background: rgba(217, 164, 102, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #262d3a;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333d4d;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__edge-path {
+  transition: stroke 0.25s ease, stroke-opacity 0.25s ease;
+}
+
+.react-flow__controls {
+  background: rgba(16, 19, 24, 0.85);
+  border: 1px solid #1c212c;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+}
+.react-flow__controls button {
+  background: transparent;
+  border-bottom: 1px solid #1c212c;
+  color: #a7aebc;
+}
+.react-flow__controls button:hover {
+  background: #151922;
+}
+.react-flow__controls button svg {
+  fill: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
